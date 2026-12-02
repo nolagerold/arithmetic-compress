@@ -5,7 +5,9 @@ with open(file="prob_dists.json", mode="r", encoding="utf-8",) as f:
 
 key: list[str] = [str(c) for c, _ in data["key"].items()]
 pdf: list[float] = [float(x) for x in data["pdf"].values()]
-cdf: list[float] = [float(x) for x in data["cdf"].values()]
+cdf: list[float] = [0.0] # [float(x) for x in data["cdf"].values()]
+for i in range(1,len(pdf)):
+    cdf.append(cdf[i - 1] + pdf[i - 1])
 
 def encode(text: str, length: int = -1, total_probability: float = 1.0) -> float:
     index_float: float = 0.0
@@ -44,7 +46,7 @@ def decode(index_float: float, length: int, total_probability: float = 1.0) -> s
 
 
 def main():
-    text = "henrydang"
+    text = "catridingashark"
     length = len(text)
     total_probability = sum(pdf)
 
