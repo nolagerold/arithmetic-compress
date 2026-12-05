@@ -1,4 +1,7 @@
+import random
+import sys
 import json
+import math
 
 with open(file="prob_dists.json", mode="r", encoding="utf-8",) as f:
     data = json.load(f)
@@ -38,24 +41,35 @@ def decode(index_float: float, length: int, total_probability: float = 1.0) -> s
             c = cdf[i]
             if index_temp + (c * ciw) <= index_float < index_temp + ((c + q) * ciw):
                 c_i = i
-
         index_temp += cdf[c_i] * ciw
         ciw *= pdf[c_i]
-        text += key[c_i]
+        if c_i == -1:
+            text += "-"
+        else:
+            text += key[c_i]
     return text
 
 
-def main():
-    text = "catridingashark"
+def test_enc_dec(text: str = "quickbrownfox"):
     length = len(text)
     total_probability = sum(pdf)
 
-    encoded_value = encode(text)
+    encoded_value = encode(text, total_probability=total_probability)
     print(f"Encoded value for '{text}': {encoded_value}")
 
-    decoded_text = decode(encoded_value, length)
+    decoded_text = decode(encoded_value, length, total_probability=total_probability)
     print(f"Decoded text from value {encoded_value}: '{decoded_text}'")
 
+    print(f"|\n|\tIN:\t{text}\n|\tOUT:\t{decoded_text}\n|")
+
+    if text is decoded_text:
+        print("IN & OUT Identical.")
+    else:
+        print("IN & OUT Differ.")
 
 if __name__ == "__main__":
-    main()
+    if len(sys.argv) > 1:
+        test_enc_dec(sys.argv[1])
+    else:
+        test_enc_dec()
+    print(decode(random.random(),length=15))
