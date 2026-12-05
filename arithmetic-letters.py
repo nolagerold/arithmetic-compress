@@ -1,16 +1,20 @@
+import json
 import random
 import sys
-import json
-import math
 
-with open(file="prob_dists.json", mode="r", encoding="utf-8",) as f:
+with open(
+    file="prob_dists.json",
+    mode="r",
+    encoding="utf-8",
+) as f:
     data = json.load(f)
 
 key: list[str] = [str(c) for c, _ in data["key"].items()]
 pdf: list[float] = [float(x) for x in data["pdf"].values()]
-cdf: list[float] = [0.0] # [float(x) for x in data["cdf"].values()]
-for i in range(1,len(pdf)):
+cdf: list[float] = [0.0]  # [float(x) for x in data["cdf"].values()]
+for i in range(1, len(pdf)):
     cdf.append(cdf[i - 1] + pdf[i - 1])
+
 
 def encode(text: str, length: int = -1, total_probability: float = 1.0) -> float:
     index_float: float = 0.0
@@ -24,7 +28,7 @@ def encode(text: str, length: int = -1, total_probability: float = 1.0) -> float
         c_i = key.index(text[i])
         index_float += cdf[c_i] * ciw
         ciw *= pdf[c_i]
-    return index_float # + ciw / 2
+    return index_float  # + ciw / 2
 
 
 def decode(index_float: float, length: int, total_probability: float = 1.0) -> str:
@@ -67,9 +71,10 @@ def test_enc_dec(text: str = "quickbrownfox"):
     else:
         print("IN & OUT Differ.")
 
+
 if __name__ == "__main__":
     if len(sys.argv) > 1:
         test_enc_dec(sys.argv[1])
     else:
         test_enc_dec()
-    print(decode(random.random(),length=15))
+    print(decode(random.random(), length=15))
