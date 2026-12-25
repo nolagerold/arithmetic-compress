@@ -66,7 +66,7 @@ def test_enc_dec(text: str = "quickbrownfox"):
 
     print(f"|\n|\tIN:\t{text}\n|\tOUT:\t{decoded_text}\n|")
 
-    if text is decoded_text:
+    if text == decoded_text:
         print("IN & OUT Identical.")
     else:
         print("IN & OUT Differ.")
